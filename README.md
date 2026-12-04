@@ -1,15 +1,13 @@
 # Food Delivery Data Analysis
 
-Kagnus Data Analytics Internship project. This repository holds all four weekly assignments. Weeks 1, 2 and 3 are complete.
+A four-week exploratory data analysis of food-delivery operations, completed for the Kagnus Data Analytics Internship. The project takes a raw delivery dataset from understanding and cleaning, through exploration and visualisation, to findings and operational ideas to investigate.
 
-## Project objective
-Act as a junior data analyst for a food-delivery operations team: understand the delivery dataset, check its quality, clean it with every decision justified, and explore how delivery duration varies with fields such as traffic, weather, distance, vehicle type and partner characteristics.
+## Project overview
+**Objective:** understand how delivery duration varies across operational factors (traffic, weather, distance, vehicle type, number of concurrent deliveries and partner characteristics), using only the fields actually present in the dataset.
 
-## Dataset source
-Food delivery dataset supplied by Kagnus (link and access instructions in `data/raw/README.md`). The raw file is not redistributed because its licence is not stated.
+**Dataset:** food delivery dataset supplied by Kagnus (45,584 orders, 20 columns). The raw file is **not** included in this repository because its licence is not stated. See `data/raw/README.md` for the source and access instructions.
 
-## Tools and libraries
-Python, Jupyter Notebook, pandas, NumPy, matplotlib, seaborn.
+**Tools:** Python, Jupyter Notebook, pandas, NumPy, matplotlib, seaborn.
 
 ## Folder structure
 ```
@@ -22,7 +20,8 @@ food-delivery-data-analysis/
 ├── notebooks/
 │   ├── 01_data_understanding_and_cleaning.ipynb
 │   ├── 02_exploratory_data_analysis.ipynb
-│   └── 03_visualization.ipynb
+│   ├── 03_visualization.ipynb
+│   └── 04_final_analysis.ipynb
 ├── visualizations/
 │   ├── initial_distance_vs_duration.png      # Week 2 initial scatter plot
 │   ├── 01_delivery_duration_distribution.png
@@ -36,88 +35,63 @@ food-delivery-data-analysis/
 └── requirements.txt
 ```
 
-## How to run
-1. Download the dataset (see `data/raw/README.md`) and save it as `data/raw/Food delivery Dataset.csv`.
+## Setup and how to run
+1. Download the dataset from the link in `data/raw/README.md` and save it as `data/raw/Food delivery Dataset.csv`.
 2. Install the packages: `pip install -r requirements.txt`
-3. Start Jupyter and run `notebooks/01_data_understanding_and_cleaning.ipynb` from top to bottom. This creates the cleaned CSV and the cleaning log.
-4. Run `notebooks/02_exploratory_data_analysis.ipynb` from top to bottom. It reads the cleaned CSV and creates the scatter plot in `visualizations/`.
-5. Run `notebooks/03_visualization.ipynb` from top to bottom. It reads the cleaned CSV and exports the five final charts to `visualizations/`.
+3. Start Jupyter and run the notebooks **in order**, each from the first cell to the last:
+   1. `01_data_understanding_and_cleaning.ipynb`: creates `data/processed/cleaned_food_delivery.csv` and `docs/cleaning_log.csv`
+   2. `02_exploratory_data_analysis.ipynb`: baseline, comparisons and the initial scatter plot
+   3. `03_visualization.ipynb`: exports the five final charts to `visualizations/`
+   4. `04_final_analysis.ipynb`: verifies the project, recalculates every key number, and presents the findings and recommendations
 
----
+Notebooks 2 to 4 read only the cleaned CSV, so they run without the raw file once notebook 1 has been run.
 
-## Week 1: Dataset Understanding and Cleaning
-Notebook: `notebooks/01_data_understanding_and_cleaning.ipynb` · Cleaning log: `docs/cleaning_log.csv`
+## What each week covered
+- **Week 1, understanding and cleaning:** profiled the dataset, checked quality (missing values, duplicates, labels, ranges, coordinates, dates and times), and cleaned a separate copy with every decision recorded in `docs/cleaning_log.csv`. The raw data was left unchanged. Raw: 45,584 rows x 20 columns; cleaned: 45,584 rows x 21 columns (the extra column is `has_valid_coordinates`). 4,071 rows (8.9%) with coordinates outside India's range were flagged and kept; 53 ratings outside the assumed 0 to 5 scale were set to missing; missing values were not imputed.
+- **Week 2, exploratory analysis:** delivery-duration baseline, comparison tables by traffic, weather and vehicle type, distance analysis with a correlation and scatter plot, and additional analysis of concurrent deliveries, ratings and partner age, with nine written observations.
+- **Week 3, visualisation:** five exported charts, each with a 2 to 3 sentence interpretation and a limitation.
+- **Week 4, final analysis:** project verification, a robustness check that holds distance roughly constant, seven key findings and three recommendations.
 
-**Results**
-- Raw dataset: 45,584 rows x 20 columns. Cleaned dataset: 45,584 rows x 21 columns (the extra column is `has_valid_coordinates`).
-- No rows were removed: the row count is identical before and after, so no exact duplicates needed removal.
-- 4,071 rows (8.9%) have coordinates outside India's range. They were kept and flagged with `has_valid_coordinates`, not deleted.
-- 53 ratings fell outside the assumed 0 to 5 scale and were set to missing (non-null ratings fell from 43,676 in the raw data to 43,623 after cleaning).
-- Missing values were kept as missing, not imputed. The most affected column after cleaning is `Delivery_person_Ratings` (1,961 missing, 4.3%).
-- Category labels, spelling and data types (for example `Order_Date`) were standardised, and each change is recorded in the cleaning log.
+## Visualisations
+| Chart | File |
+|---|---|
+| Delivery-duration distribution (histogram) | [01_delivery_duration_distribution.png](visualizations/01_delivery_duration_distribution.png) |
+| Median duration by traffic level (bar chart) | [02_traffic_comparison.png](visualizations/02_traffic_comparison.png) |
+| Average duration by weather (bar chart) | [03_weather_comparison.png](visualizations/03_weather_comparison.png) |
+| Distance vs. duration (scatter plot) | [04_distance_vs_duration.png](visualizations/04_distance_vs_duration.png) |
+| Duration by vehicle type (box plot) | [05_vehicle_comparison.png](visualizations/05_vehicle_comparison.png) |
 
-**Decisions and assumptions**
-- No data dictionary was provided, so column meanings are inferred from names.
-- Assumed: ratings use a 0 to 5 scale; plausible partner age is 18 to 65; valid coordinates lie in latitude 6 to 38 and longitude 68 to 98.
-- Outliers and same-ID rows with different content were retained and documented.
-- Time columns have no dates, so time differences must allow for midnight.
-
----
-
-## Week 2: Exploratory Data Analysis
-Notebook: `notebooks/02_exploratory_data_analysis.ipynb` · Chart: `visualizations/initial_distance_vs_duration.png`
-
-**Analyses performed**
-- Delivery-duration baseline (count, mean, median, minimum, maximum, quartiles, standard deviation, skewness)
-- Comparisons by traffic, weather and vehicle type (delivery count, mean and median duration, mean distance)
-- Distance vs. duration: correlation coefficients, distance-band table and scatter plot
-- Additional fields: multiple deliveries, ratings and partner age
-- Nine written observations, each with the question, metric, result, comparison, group size and a cautious interpretation
-
-**Main observations**
-- **Baseline:** median 26 min, mean 26.3 min, standard deviation 9.4 min across 45,584 deliveries (range 10 to 54 min). The distribution is close to symmetric (skewness 0.49), and only 270 deliveries (0.6%) are statistical outliers.
-- **Traffic:** median 31 min in Jam (n = 14,139) vs 20 min in Low traffic (n = 15,476), a gap of 11 minutes. Jam deliveries also travel farther on average (12.0 vs 8.1 km), so distance is a possible confounder. High-traffic deliveries were the shortest on average (4.4 km) yet had a median of 27 min.
-- **Weather:** median 28 min in Cloudy and Fog vs 20 min in Sunny (n = 7,282), a gap of 8 minutes. Average distance was similar across weather groups (9.6 to 9.8 km), so distance does not explain this gap.
-- **Distance:** Pearson r = 0.321 (moderate, positive), so distance accounts for about 10.3% of the variation in duration (n = 41,513). Median duration rose from 21 min in the shortest-distance quarter to 29 min in the longest.
-- **Vehicle type:** differences are small (medians of 24 to 26 min). Only 68 bicycle deliveries exist, so that group is too small to compare reliably.
-- **Multiple deliveries:** median duration rises from 22 min (value 0) to 48 min (value 3), the largest gap of any factor examined. The groups with values 2 and 3 are small (about 5% of deliveries together).
-- **Ratings and partner age:** both are moderately associated with duration (Spearman rho = -0.294 and 0.312). The lowest-rated quarter was about 9 minutes slower, and partners aged 30 and over about 7 minutes slower.
-
-**Limitations and unavailable fields**
-- All results are associations, not proof of cause. Traffic, distance, weather and other factors overlap.
-- Distance is straight-line, not road distance, and is only available for rows with valid coordinates (8.9% excluded).
-- Ratings and `multiple_deliveries` have no documented meaning, so results using them are tentative.
-- **Partner experience could not be analysed**, because the dataset has no direct experience field. Age is not a measure of experience.
-- Missing values are excluded from each comparison only, and the number excluded is shown under each table.
-
----
-
-## Week 3: Visualization and Interpretation
-Notebook: `notebooks/03_visualization.ipynb`
-
-Five charts were created from the cleaned dataset, exported as PNG files, and each is followed by a 2 to 3 sentence interpretation (what it shows, what it may indicate, and one limitation). Bar charts start at zero, every axis has a label and unit, and the values plotted are shown in a table above each chart in the notebook.
-
-| # | Chart | Purpose | Main pattern observed |
-|---|---|---|---|
-| 1 | [Delivery-duration distribution (histogram)](visualizations/01_delivery_duration_distribution.png) | Show what a typical delivery looks like and whether extreme values exist | Median 26 min, mean 26.3 min; the middle 50% took 19 to 32 min; close to symmetric (skewness 0.49); 270 deliveries (0.6%) are statistical outliers |
-| 2 | [Median duration by traffic level (bar chart)](visualizations/02_traffic_comparison.png) | Compare delivery time across traffic categories, with group sizes | Medians of 20 min (Low), 27 (Medium), 27 (High) and 31 (Jam); Jam deliveries also travel farther on average |
-| 3 | [Average duration by weather (bar chart)](visualizations/03_weather_comparison.png) | Compare average delivery time across weather conditions | Cloudy and Fog highest (28.9 min each), Sunny lowest (21.9 min), against an overall mean of 26.3 min |
-| 4 | [Distance vs. duration (scatter plot)](visualizations/04_distance_vs_duration.png) | Show the direction and strength of the distance relationship and unusual points | Moderate positive relationship (r = 0.321, n = 41,513); distance accounts for about 10% of the variation |
-| 5 | [Duration by vehicle type (box plot)](visualizations/05_vehicle_comparison.png) | Compare whole distributions (median, spread, outliers) across vehicle types | Medians of 24 to 26 min; wide spread in every group; only 68 bicycle deliveries, so that group is unreliable |
-
-![Delivery duration distribution](visualizations/01_delivery_duration_distribution.png)
 ![Traffic comparison](visualizations/02_traffic_comparison.png)
-![Weather comparison](visualizations/03_weather_comparison.png)
 ![Distance vs duration](visualizations/04_distance_vs_duration.png)
-![Vehicle comparison](visualizations/05_vehicle_comparison.png)
 
-**Limitations**
-- Every chart shows an association, not a cause. Traffic, distance, weather and vehicle type overlap, and none of the charts control for the others.
-- Distance is straight-line and available only for rows with valid coordinates (8.9% excluded).
-- Missing traffic and weather values (601 and 616 deliveries) are excluded from their charts.
-- Group sizes are uneven (for example 68 bicycle deliveries against 26,429 motorcycle deliveries), which the box plot labels show.
+## Key findings
+All numbers come from the cleaned dataset. These are **associations, not proven causes**.
 
----
+1. **A typical delivery takes about 26 minutes, with wide spread and few extremes.** Median 26 min, mean 26.3 min, standard deviation 9.4 min across 45,584 deliveries; the middle 50% took 19 to 32 min (range 10 to 54); skewness 0.49; only 270 deliveries (0.6%) are statistical outliers.
+2. **Median delivery time rises with traffic level.** Low 20 min (n = 15,476), Medium 27 (n = 10,945), High 27 (n = 4,423), Jam 31 (n = 14,139), an 11-minute gap between Jam and Low. High and Jam together cover 41.3% of deliveries with a traffic value. Jam deliveries also travel farther on average (12.0 vs 8.1 km), so Section 5 of notebook 4 repeats the comparison within distance bands.
+3. **Delivery time differs by weather, and distance does not explain it.** Mean duration is 28.9 min in Cloudy and Fog, 26.1 in Windy, 25.9 in Sandstorms and Stormy, and 21.9 in Sunny (each group about 7,300 to 7,700 deliveries). Average distance is similar across weather groups (9.6 to 9.8 km). It is odd that the stormier conditions are not the slowest.
+4. **Longer distances go with longer deliveries, but distance explains only part of the variation.** Pearson r = 0.321 (n = 41,513), so distance accounts for about 10% of the variation. Median duration rises from 21 min in the shortest-distance quarter to 29 min in the longest.
+5. **Deliveries carried together with other orders are much slower.** Median 22 min with value 0 (n = 14,094), 26 with 1 (n = 28,151), 40 with 2 (n = 1,985) and 48 with 3 (n = 361): the largest gap of any factor examined. Values of 2 or more cover 5.3% of deliveries with this field, and mean distance also rises with the value.
+6. **Lower-rated partners and older partners are associated with longer deliveries.** The lowest-rated quarter has a median of 33 min against 23 to 24 min for the others (Spearman rho = -0.294, n = 43,623). Median duration is 22 min for ages 15 to 30 and 29 min for ages 30 to 50 (rho = 0.312, n = 43,730).
+7. **Vehicle type shows only small differences.** Medians are 26 min for motorcycles (n = 26,429), 24 for scooters (n = 15,273), 24 for electric scooters (n = 3,814) and 26 for bicycles (n = 68, too small to compare reliably).
 
-## Next steps
-- Week 4: findings, operational recommendations and the final report
+## Recommendations (ideas to investigate, not guaranteed improvements)
+1. **Investigate traffic-aware delivery estimates and dispatch.** *Evidence:* median 31 min in Jam vs 20 min in Low traffic; High and Jam cover 41.3% of deliveries. *Proposed action:* test a traffic-based adjustment to delivery-time estimates and a small pilot of dispatch rules for heavy-traffic periods. *Area:* delivery-time estimation, customer experience, dispatch. *Validation needed:* add time of day and city, check how traffic was recorded, compare estimated with actual times, and run a controlled pilot.
+2. **Review how many orders are batched together.** *Evidence:* median 22 min with no other orders vs 48 min with three; values of 2 or more cover 5.3% of deliveries. *Proposed action:* investigate limiting batch size or batching only nearby orders. *Area:* dispatch and batching rules, delivery reliability. *Validation needed:* confirm what `multiple_deliveries` measures, check how far apart batched orders are, and weigh any time saved against batching's cost and throughput benefits.
+3. **Explore weather-aware estimates and check the weather data.** *Evidence:* mean 28.9 min in Cloudy and Fog vs 21.9 min in Sunny, with similar average distances. *Proposed action:* first verify how weather was recorded, then investigate weather-adjusted estimates for slower conditions. *Area:* estimate accuracy and operational planning. *Validation needed:* check the weather data source and timing, compare within the same city and period, and explain why stormier conditions are not the slowest.
+
+## Limitations
+- **Association, not causation.** The analysis does not control for city, time of day, order type or other overlapping factors. The within-distance-band check in notebook 4 reduces, but does not remove, this problem.
+- **No data dictionary.** The meanings of `multiple_deliveries`, ratings and the vehicle-condition field are inferred from column names, so results using them are tentative. The assumed rating scale (0 to 5), plausible age range (18 to 65) and India coordinate bounds are assumptions that affected cleaning decisions.
+- **Distance is straight-line**, not road distance, and is available only for rows with valid coordinates (8.9% excluded).
+- **Missing values were not imputed.** Each comparison excludes rows missing the relevant field, and the counts are shown in the notebooks.
+- **Partner experience could not be analysed**, because the dataset has no experience field. Age is not a substitute.
+- **Unexplained patterns** in the weather data (stormier conditions are not the slowest; some groups share identical averages) should be checked against how the data was collected.
+- **Unequal group sizes.** Small groups (for example 68 bicycle deliveries) give less reliable results.
+
+## Possible next steps
+- Add time of day and day of week to test whether traffic and weather effects hold across the day.
+- Compare patterns within each city type.
+- Obtain a data dictionary and a measured partner-experience field.
+- Use road distance instead of straight-line distance.
+- Test the recommendations with small pilots before any wider change.
